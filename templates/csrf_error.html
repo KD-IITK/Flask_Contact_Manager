@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Form Security Error{% endblock %}
+{% block content %}
+  <div class="max-w-xl space-y-4">
+    <h2 class="text-lg font-semibold">Form Security Error</h2>
+    <p class="text-gray-300">
+      Your form could not be submitted because the CSRF token was missing or invalid.
+    </p>
+    {% if reason %}
+      <p class="text-sm text-gray-400">Reason: {{ reason }}</p>
+    {% endif %}
+    <div class="flex gap-3">
+      <a href="{{ request.referrer or url_for('main.home') }}"
+         class="px-3 py-2 rounded bg-gray-700 hover:bg-gray-600 underline">Go Back</a>
+      <a href="{{ url_for('main.home') }}"
+         class="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-500">Home</a>
+    </div>
+    <p class="text-xs text-gray-500 mt-4">
+      Tip: If this keeps happening, the page might have been open too long. Refresh and try again.
+    </p>
+  </div>
+{% endblock %}

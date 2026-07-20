@@ -1,0 +1,83 @@
+{% extends "base.html" %} {% block title %}Contacts — Contacts Manager{%
+endblock %} {% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-lg font-semibold">All Contacts</h2>
+  <a href="{{url_for('main.new_contact')}}" class="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-500">
+    + New Contact
+  </a>
+</div>
+
+<form class="flex flex-wrap gap-2 mmb-4">
+
+  <input 
+  name="q"
+  value="{{q or ''}}"
+  class="px-3 py-2 rounded bg-gray-800 border border-gray-700 flex-1 min-w-[204px]"
+  type="text" 
+  placeholder="search"
+  />
+  <select class="px-3 py-2 rounded bg-gray-800 border border-gray-700" name="sort" id="sort">
+    <option value="name_asc" {{ 'selected' if sort=='name_asc' else ''}}>Name &uarr;</option>
+    <option value="name_desc" {{ 'selected' if sort=='name_desc' else ''}}>Name &darr;</option>
+  </select>
+  
+  <button class="px-3 py-2 rounded bg-gray-800 border border-gray-700" > Apply </button>
+</form>
+
+
+<div class="overflow-x-auto rounded border border-gray-800">
+  <table class="min-w-full text-sm">
+    <thead class="bg-gray-800/50">
+      <tr>
+        <th class="px-4 py-2 text-left">Name</th>
+        <th class="px-4 py-2 text-left">Email</th>
+        <th class="px-4 py-2 text-left">Phone</th>
+        <th class="px-4 py-2 text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in contacts %}
+      <tr class="border-t border-gray-800 hover:bg-gray-800/30">
+        <td class="px-4 py-2">{{ c.name }}</td>
+        <td class="px-4 py-2">{{ c.email }}</td>
+        <td class="px-4 py-2">{{ c.phone }}</td>
+        <td class="px-4 py-2 text-right">
+          <a href="{{url_for('main.edit_contact', contact_id=c.id)}}" class="underline cursor-pointer">Edit</a>
+          <form 
+            class="inline ml-3"
+            method="post" 
+            onsubmit="return confirm('Delete this contact?')"
+            action="{{url_for('main.delete_contact', contact_id=c.id)}}">
+            <input type="hidden" name="csrf_token" value="{{csrf_token()}}"/>
+            <button class="underline">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr class="border-t border-gray-800">
+        <td colspan="4" class="px-4 py-6 text-center text-gray-400">
+          No contacts yet. Click
+          <span class="underline cursor-pointer">Create one</span>.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="flex item-center justify-between mt-4 text-sm">
+  {% if contacts.has_prev %}
+  <a href="{{url_for('main.home', page=contacts.prev_num, q=q, sort=sort)}}">&larr;Prev</a>
+  {% else %}
+  <span></span>
+  {% endif %}
+  <span>Page {{contacts.page}} / {{contacts.pages or 1}}</span>
+  {% if contacts.has_next %}
+  <a href="{{url_for('main.home', page=contacts.next_num, q=q, sort=sort)}}">&rarr;Next</a>
+  {% else %}
+  <span></span>
+  {% endif %}
+</div>
+
+
+{% endblock %}

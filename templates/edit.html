@@ -1,0 +1,67 @@
+{% extends "base.html" %} {% block title %}Edit Contact — Contacts Manager{%
+endblock %} {% block content %}
+<h2 class="text-lg font-semibold mb-4">Edit Contact</h2>
+
+<form method="post" class="grid gap-4 max-w-lg">
+  <input type="hidden" name="csrf_token" value="{{csrf_token()}}"/>
+  <input
+    name="name"
+    value="{{ contact.name }}"
+    class="px-3 py-2 rounded bg-gray-800 border border-gray-700"
+    required
+  />
+  <input
+    name="email"
+    value="{{ contact.email }}"
+    class="px-3 py-2 rounded bg-gray-800 border border-gray-700"
+    required
+  />
+  <input
+    name="phone"
+    value="{{ contact.phone or '' }}"
+    class="px-3 py-2 rounded bg-gray-800 border border-gray-700"
+  />
+  <input
+    name="tags"
+    value="{{ contact.tags | map(attribute='name') | list | join(', ')}}"
+    class="px-3 py-2 rounded bg-gray-800 border border-gray-700"
+  />
+  <div class="flex gap-3">
+    <button class="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-500">
+      Save
+    </button>
+    <a href="{{ url_for('main.home') }}" class="px-3 py-2 rounded bg-gray-700"
+      >Cancel</a
+    >
+  </div>
+</form>
+
+<hr class="my-6 border-gray-800">
+
+<h3 class="text-base font-semibold mb-3">Notes</h3>
+
+<ul class="space-y-2 mb-4">
+  {% for n in notes %}
+  <li class="border border-gray-800 rounded p-3">
+    <div class="text-sm text-gray-300 whitespace-pre-wrap">{{n.body}}</div>
+    <div class="text-xs text-gray-500 mt-1">{{n.created_at}}</div>
+    <form method="post" action="{{url_for('main.delete_note', note_id = n.id)}}" class="mt-2">
+      <input type="hidden" name="csrf_token" value="{{csrf_token()}}"/>
+      <button class="text-xs underline text-red-300">Delete</button>
+    </form>
+  </li>
+  {% else %}
+  <li class="text-gray-400 text-sm">No notes yet</li>
+  {% endfor %}
+</ul>
+
+<form method="post" action="{{url_for('main.add_note', contact_id=contact.id)}}" class="grid gap-3 max-w-xl">
+  <input type="hidden" name="csrf_token" value="{{csrf_token()}}"/>
+  <textarea name="body" rows="3" placeholder="Write a quick note..."
+            class="px-3 py-2 rounded bg-gray-800 border border-gray-700"></textarea>
+  <button class="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white">
+    Add Note
+  </button>
+</form>
+
+{% endblock %}

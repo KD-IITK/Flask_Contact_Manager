@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>{% block title %}Contacts Manager{% endblock %}</title>
+</head>
+<body class="min-h-screen bg-gray-900 text-gray-100">
+  <header class="px-6 py-4 border-b border-gray-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <a href="{{ url_for('main.home') }}" class="text-xl font-semibold">Contacts Manager</a>
+      <nav class="text-sm text-gray-300">
+        <a class="underline hover:text-white" href="{{ url_for('main.home') }}">Home</a>
+        <span class="mx-2 text-gray-600">•</span>
+        <a class="underline hover:text-white" href="/dev/seed">Dev Seed</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-6">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-4 space-y-2">
+          {% for category, msg in messages %}
+            <div class="text-center rounded border px-4 py-3
+                        {% if category == 'success' %} bg-emerald-900/30 border-emerald-700 text-emerald-200
+                        {% elif category == 'error' %} bg-red-900/30 border-red-700 text-red-200
+                        {% else %} bg-gray-800 border-gray-700 text-gray-200 {% endif %}">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

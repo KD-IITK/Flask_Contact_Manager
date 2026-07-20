@@ -1,0 +1,29 @@
+
+<hr class="my-6 border-gray-800">
+
+<h3 class="text-base font-semibold mb-3">Notes</h3>
+
+<ul class="space-y-2 mb-4">
+  <li class="border border-gray-800 rounded p-3">
+    <div class="text-sm text-gray-300 whitespace-pre-wrap">This is an example note.</div>
+    <div class="text-xs text-gray-500 mt-1">2025-10-03 15:30</div>
+    <form method="post" action="/delete-note/1" class="mt-2">
+      <button class="text-xs underline text-red-300">Delete</button>
+    </form>
+  </li>
+  <li class="border border-gray-800 rounded p-3">
+    <div class="text-sm text-gray-300 whitespace-pre-wrap">Another sample note goes here.</div>
+    <div class="text-xs text-gray-500 mt-1">2025-10-03 15:40</div>
+    <form method="post" action="/delete-note/2" class="mt-2">
+      <button class="text-xs underline text-red-300">Delete</button>
+    </form>
+  </li>
+</ul>
+
+<form method="post" action="/add-note" class="grid gap-3 max-w-xl">
+  <textarea name="body" rows="3" placeholder="Write a quick note..."
+            class="px-3 py-2 rounded bg-gray-800 border border-gray-700"></textarea>
+  <button class="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white">
+    Add Note
+  </button>
+</form>
